@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Development | W&A MASTER</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --gold: #b8860b;
+            --gold-grad: linear-gradient(135deg, #b8860b 0%, #daa520 50%, #b8860b 100%);
+            --bg: #ffffff;
+            --card-bg: #f8fafc;
+            --primary-text: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --gold-glow: 0 10px 20px rgba(184, 134, 11, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        body { background: var(--bg); color: var(--primary-text); font-family: 'Plus Jakarta Sans', sans-serif; overflow-x: hidden; }
+
+        .bg-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at top right, rgba(184, 134, 11, 0.05), transparent);
+            z-index: -2;
+        }
+        
+        #particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+
+        nav { 
+            display: flex; justify-content: space-between; align-items: center; 
+            padding: 0 8%; height: 80px; background: rgba(255, 255, 255, 0.9); 
+            border-bottom: 1px solid var(--border); position: sticky; top: 0; 
+            z-index: 1000; backdrop-filter: blur(20px); 
+        }
+        .logo { font-family: 'Orbitron'; color: #000; text-decoration: none; font-size: 1.5rem; letter-spacing: 1px; font-weight: 800; }
+        .logo span { color: var(--gold); }
+        
+        .nav-right { display: flex; align-items: center; gap: 20px; }
+        .auth-container { display: flex; align-items: center; gap: 15px; }
+
+        .lang-btn { background: transparent; border: 1px solid var(--border); color: var(--primary-text); padding: 6px 15px; border-radius: 50px; cursor: pointer; font-size: 0.8rem; font-weight: 600; transition: 0.3s; }
+        .lang-btn.active { background: #000; color: #fff; border-color: transparent; }
+
+        .hero-sub { 
+            height: 50vh; display: flex; flex-direction: column; justify-content: center; align-items: center; 
+            background: linear-gradient(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.8)), url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80'); 
+            background-size: cover; background-position: center;
+            text-align: center; border-bottom: 1px solid var(--border);
+        }
+        .hero-sub h1 { 
+            font-family: 'Orbitron'; font-weight: 900; font-size: clamp(2rem, 8vw, 3.5rem); 
+            background: var(--gold-grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            text-transform: uppercase; letter-spacing: 3px; animation: titleFade 1s ease-out;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 80px 8%; }
+        
+        .main-quote { 
+            background: var(--card-bg); border: 1px solid var(--border);
+            padding: 40px; font-size: 1.2rem; line-height: 1.8; margin-bottom: 80px; 
+            border-radius: 30px; position: relative; color: var(--primary-text);
+            font-weight: 500; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
+        }
+
+        .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .feature-box { 
+            background: var(--card-bg); border: 1px solid var(--border); 
+            padding: 45px; border-radius: 40px; transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); opacity: 0; transform: translateY(40px);
+        }
+        .feature-box.active { opacity: 1; transform: translateY(0); }
+        .feature-box:hover { 
+            background: #fff;
+            border-color: var(--gold); 
+            transform: translateY(-10px); 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05); 
+        }
+        .feature-box i { font-size: 2.5rem; color: var(--gold); margin-bottom: 25px; display: block;}
+        .feature-box h3 { font-family: 'Orbitron'; margin-bottom: 15px; font-size: 1.3rem; }
+        .feature-box p { color: var(--text-muted); line-height: 1.6; font-size: 0.95rem; }
+
+        .why-us { margin-top: 100px; }
+        .why-us h2 { text-align: center; font-family: 'Orbitron'; color: #000; margin-bottom: 50px; font-size: 2rem; font-weight: 800; }
+        
+        .table-container { border-radius: 30px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 10px 30px rgba(0,0,0,0.02); }
+        table { width: 100%; border-collapse: collapse; background: #fff; }
+        th, td { padding: 22px; text-align: left; border-bottom: 1px solid var(--border); }
+        th { background: var(--card-bg); color: var(--gold); font-family: 'Orbitron'; font-size: 0.9rem; letter-spacing: 1px; }
+        td { font-size: 0.95rem; font-weight: 500; }
+
+        .back-home { 
+            display: inline-block; margin-top: 60px; padding: 18px 45px; 
+            background: #000; color: #fff;
+            text-decoration: none; border-radius: 100px; font-family: 'Orbitron'; font-weight: 700; transition: 0.4s;
+            border: none;
+        }
+        .back-home:hover { background: var(--gold); transform: scale(1.05); box-shadow: var(--gold-glow); }
+
+        footer { padding: 40px; text-align: center; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.8rem; font-weight: 600; }
+
+        /* Security Alert UI */
+        #security-alert {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(15px);
+            z-index: 20000; display: none; justify-content: center; align-items: center;
+            border: 8px solid #ff0000; pointer-events: none;
+        }
+        .alert-box { background: #fff; padding: 40px; border-radius: 20px; font-family: 'Orbitron'; text-align: center; box-shadow: 0 0 40px rgba(0,0,0,0.1); }
+        .alert-box h2 { color: #ff0000; margin-bottom: 10px; }
+        .alert-box p { font-weight: 800; color: #000; }
+
+        @keyframes titleFade { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        
+        @media (max-width: 768px) {
+            nav { padding: 0 5%; }
+            .container { padding: 60px 5%; }
+            .feature-box { padding: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-overlay"></div>
+    <canvas id="particles"></canvas>
+
+    <div id="security-alert">
+        <div class="alert-box">
+            <h2 id="alert-msg">SECURITY BREACH</h2>
+            <p>SOURCE PROTECTION ACTIVE</p>
+        </div>
+    </div>
+
+    <nav>
+        <a href="index.html" class="logo">W&A <span>MASTER</span></a>
+        <div class="nav-right">
+            <div id="auth-container" class="auth-container">
+                <a href="login.html" id="login-text" style="color: #000; text-decoration: none; font-family: 'Orbitron'; font-size: 0.75rem; font-weight: 700;">LOGIN</a>
+            </div>
+            <div class="lang-switcher">
+                <button class="lang-btn active" onclick="changeLang('en', this)">EN</button>
+                <button class="lang-btn" onclick="changeLang('si', this)">සිංහල</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="hero-sub">
+        <h1 id="title">WEB DEVELOPMENT</h1>
+        <p id="subtitle" style="margin-top: 15px; color: var(--gold); letter-spacing: 3px; font-weight: 700; font-family: 'Orbitron'; font-size: 0.8rem;">PREMIUM DIGITAL ARCHITECTURE</p>
+    </div>
+
+    <div class="container">
+        <div class="main-quote" id="quote">
+            "We craft modern, high-performance websites that represent your brand’s professional identity and engage your audience effectively."
+        </div>
+
+        <div class="feature-grid">
+            <div class="feature-box">
+                <i class="fas fa-laptop-code"></i>
+                <h3 id="f1-t">Responsive Design</h3>
+                <p id="f1-p">Seamless experience across Mobile, Tablet, and Desktop. Every pixel is optimized for every screen.</p>
+            </div>
+            <div class="feature-box">
+                <i class="fas fa-rocket"></i>
+                <h3 id="f2-t">SEO Optimized</h3>
+                <p id="f2-p">Dominate search engine rankings. We build with a focus on visibility and organic growth.</p>
+            </div>
+            <div class="feature-box">
+                <i class="fas fa-bolt"></i>
+                <h3 id="f3-t">Fast Loading</h3>
+                <p id="f3-p">Milliseconds matter. Our optimized code ensures lightning-fast speeds to keep your bounce rate low.</p>
+            </div>
+        </div>
+
+        <div class="why-us">
+            <h2 id="why-title">Why Choose Us?</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr><th id="th1">Core Value</th><th id="th2">Our Commitment</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td id="td1-1">Reliable Service</td><td id="td1-2">Guaranteed on-time delivery with precise execution.</td></tr>
+                        <tr><td id="td2-1">Affordable Pricing</td><td id="td2-2">Premium quality tailored to your business budget.</td></tr>
+                        <tr><td id="td3-1">Modern Technology</td><td id="td3-2">Built with React, Next.js, and the latest global tech.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div style="text-align: center;">
+            <a href="index.html" class="back-home" id="back-btn">← BACK TO HOME</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 W&A MASTER | THE INFINITY EDITION</p>
+    </footer>
+
+    <script>
+        /* --- JS ලොජික් එක එලෙසම පවතී --- */
+        const translations = {
+            en: {
+                title: "WEB DEVELOPMENT",
+                subtitle: "PREMIUM DIGITAL ARCHITECTURE",
+                quote: "We craft modern, high-performance websites that represent your brand’s professional identity and engage your audience effectively.",
+                f1t: "Responsive Design", f1p: "Seamless experience across Mobile, Tablet, and Desktop. Every pixel is optimized for every screen.",
+                f2t: "SEO Optimized", f2p: "Dominate search engine rankings. We build with a focus on visibility and organic growth.",
+                f3t: "Fast Loading", f3p: "Milliseconds matter. Our optimized code ensures lightning-fast speeds to keep your bounce rate low.",
+                why: "Why Choose Us?",
+                th1: "Core Value", th2: "Our Commitment",
+                td1_1: "Reliable Service", td1_2: "Guaranteed on-time delivery with precise execution.",
+                td2_1: "Affordable Pricing", td2_2: "Premium quality tailored to your business budget.",
+                td3_1: "Modern Technology", td3_2: "Built with React, Next.js, and the latest global tech.",
+                back: "← BACK TO HOME",
+                login: "LOGIN",
+                alert: "SECURITY BREACH"
+            },
+            si: {
+                title: "වෙබ් අඩවි නිර්මාණය",
+                subtitle: "ප්‍රමිතියෙන් උසස් ඩිජිටල් නිර්මාණ",
+                quote: "ඔබේ ව්‍යාපාරයේ වෘත්තීය අනන්‍යතාවය ලොවටම විහිදා දක්වන, ඉහළ කාර්යක්ෂමතාවයකින් යුතු නවීන වෙබ් අඩවි අප නිර්මාණය කරමු.",
+                f1t: "ඕනෑම උපාංගයකට ගැලපෙන", f1p: "ජංගම දුරකථන, ටැබ් සහ පරිගණක යන ඕනෑම උපාංගයකින් ඉතා පැහැදිලිව වෙබ් අඩවිය නැරඹීමේ හැකියාව.",
+                f2t: "සෙවුම් යන්ත්‍ර ප්‍රශස්තකරණය (SEO)", f2p: "ගූගල් වැනි සෙවුම් යන්ත්‍රවල ඉදිරියටම පැමිණීමේ හැකියාව සහ වැඩි පාරිභෝගික ආකර්ෂණය.",
+                f3t: "ඉතා වේගවත් ක්‍රියාකාරිත්වය", f3p: "අපගේ දියුණු කේතකරණ ශිල්පීය ක්‍රම මගින් වෙබ් අඩවිය ඉතා වේගයෙන් විවෘත වීම තහවුරු කරයි.",
+                why: "ඇයි අපව තෝරාගත යුත්තේ?",
+                th1: "ප්‍රධාන අගය", th2: "අපගේ කැපවීම",
+                td1_1: "විශ්වාසනීය සේවාව", td1_2: "නියමිත වේලාවට සහ නිවැරදිව ව්‍යාපෘතිය භාරදීම.",
+                td2_1: "සාධාරණ මිල ගණන්", td2_2: "ඔබේ අයවැයට ගැලපෙන ඉහළම ගුණාත්මක සේවාව.",
+                td3_1: "නවීන තාක්ෂණය", td3_2: "React, Next.js වැනි ලොව නවතම තාක්ෂණය භාවිතය.",
+                back: "← මුල් පිටුවට",
+                login: "පිවිසෙන්න",
+                alert: "ආරක්ෂක අවහිරතාවයක්"
+            }
+        };
+
+        function changeLang(lang, btn) {
+            document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const d = translations[lang];
+
+            document.getElementById('title').innerText = d.title;
+            document.getElementById('subtitle').innerText = d.subtitle;
+            document.getElementById('quote').innerText = d.quote;
+            document.getElementById('f1-t').innerText = d.f1t; document.getElementById('f1-p').innerText = d.f1p;
+            document.getElementById('f2-t').innerText = d.f2t; document.getElementById('f2-p').innerText = d.f2p;
+            document.getElementById('f3-t').innerText = d.f3t; document.getElementById('f3-p').innerText = d.f3p;
+            document.getElementById('why-title').innerText = d.why;
+            document.getElementById('th1').innerText = d.th1; document.getElementById('th2').innerText = d.th2;
+            document.getElementById('td1-1').innerText = d.td1_1; document.getElementById('td1-2').innerText = d.td1_2;
+            document.getElementById('td2-1').innerText = d.td2_1; document.getElementById('td2-2').innerText = d.td2_2;
+            document.getElementById('td3-1').innerText = d.td3_1; document.getElementById('td3-2').innerText = d.td3_2;
+            document.getElementById('back-btn').innerText = d.back;
+            document.getElementById('alert-msg').innerText = d.alert;
+            if(document.getElementById('login-text')) document.getElementById('login-text').innerText = d.login;
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
+        }, { threshold: 0.2 });
+        document.querySelectorAll('.feature-box').forEach(box => observer.observe(box));
+
+        const canvas = document.getElementById('particles');
+        const ctx = canvas.getContext('2d');
+        function initCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', initCanvas);
+        initCanvas();
+
+        let particles = [];
+        class P {
+            constructor() { 
+                this.x = Math.random()*canvas.width; 
+                this.y = Math.random()*canvas.height; 
+                this.s = Math.random()*1.5 + 0.5; 
+            }
+            update() { this.y -= 0.3; if(this.y < 0) this.y = canvas.height; }
+            draw() { ctx.fillStyle = 'rgba(184, 134, 11, 0.15)'; ctx.beginPath(); ctx.arc(this.x, this.y, this.s, 0, Math.PI*2); ctx.fill(); }
+        }
+        for(let i=0; i<60; i++) particles.push(new P());
+        function anim() { ctx.clearRect(0,0,canvas.width,canvas.height); particles.forEach(p => { p.update(); p.draw(); }); requestAnimationFrame(anim); }
+        anim();
+
+        document.addEventListener('contextmenu', e => { e.preventDefault(); showA(); });
+        document.addEventListener('keydown', e => { if (e.keyCode === 123 || (e.ctrlKey && e.shiftKey && (e.keyCode === 73 || e.keyCode === 74)) || (e.ctrlKey && e.keyCode === 85)) { e.preventDefault(); showA(); }});
+        function showA() { document.getElementById('security-alert').style.display='flex'; setTimeout(()=> document.getElementById('security-alert').style.display='none', 2000); }
+    </script>
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App Development | W&A MASTER</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --gold: #b8860b; /* මදක් තද රන් පැහැය (සුදු පසුබිමට ගැලපෙන ලෙස) */
+            --gold-grad: linear-gradient(135deg, #b8860b 0%, #daa520 50%, #b8860b 100%);
+            --bg: #ffffff; /* පසුබිම සුදු කරන ලදී */
+            --text-main: #1a1a1a; /* ප්‍රධාන අකුරු වල වර්ණය */
+            --text-sub: #444444; /* අනු අකුරු වල වර්ණය */
+            --gold-glow: 0 4px 15px rgba(184, 134, 11, 0.2);
+            --card-bg: #f9f9f9; /* කාඩ්පත් වල පසුබිම */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        body { 
+            background: var(--bg); 
+            color: var(--text-main); 
+            font-family: 'Inter', sans-serif; /* Font එක වෙනස් කරන ලදී */
+            overflow-x: hidden; 
+        }
+
+        .bg-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 50%, #ffffff 0%, #f0f0f0 100%);
+            z-index: -2;
+        }
+        
+        #particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
+
+        nav { 
+            display: flex; justify-content: space-between; align-items: center; 
+            padding: 0 5%; height: 90px; background: rgba(255,255,255,0.95); 
+            border-bottom: 1px solid rgba(184,134,11,0.2); position: sticky; top: 0; 
+            z-index: 1000; backdrop-filter: blur(15px); 
+        }
+        .logo { font-family: 'Montserrat'; color: #111; text-decoration: none; font-size: 1.5rem; letter-spacing: 1px; font-weight: 900; }
+        .logo span { color: var(--gold); }
+        
+        .nav-right { display: flex; align-items: center; gap: 20px; }
+
+        .auth-status { 
+            display: flex; align-items: center; gap: 12px; padding: 5px 15px;
+            border: 1px solid rgba(184, 134, 11, 0.2); border-radius: 50px;
+            background: rgba(184, 134, 11, 0.05);
+        }
+
+        .lang-btn { background: #eee; border: 1px solid #ccc; color: #333; padding: 6px 15px; border-radius: 50px; cursor: pointer; transition: 0.3s; font-size: 0.8rem; font-weight: 600; }
+        .lang-btn.active { background: var(--gold-grad); color: #fff; border: none; box-shadow: var(--gold-glow); }
+
+        .hero-sub { 
+            height: 50vh; display: flex; flex-direction: column; justify-content: center; align-items: center; 
+            background: linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0.7)), url('https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&q=80'); 
+            background-size: cover; background-position: center; background-attachment: fixed;
+            text-align: center; border-bottom: 1px solid #eee;
+        }
+        .hero-sub h1 { 
+            font-family: 'Montserrat'; font-weight: 900; font-size: clamp(1.8rem, 7vw, 3.5rem); 
+            color: #111; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 15px;
+        }
+        .hero-sub p { color: var(--gold); font-weight: 700; letter-spacing: 2px; font-family: 'Montserrat'; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 60px 5%; }
+        .main-quote { 
+            background: #fff; border: 1px solid #eee; color: var(--text-sub);
+            padding: 35px; font-size: 1.2rem; line-height: 1.8; margin-bottom: 60px; 
+            border-radius: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); position: relative;
+        }
+        .main-quote::after { content: ''; position: absolute; left: 0; top: 15%; height: 70%; width: 5px; background: var(--gold-grad); border-radius: 10px; }
+
+        .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+        .feature-box { 
+            background: var(--card-bg); border: 1px solid #eee; 
+            padding: 40px; border-radius: 25px; transition: 0.5s; opacity: 0; transform: translateY(30px);
+        }
+        .feature-box.reveal { opacity: 1; transform: translateY(0); }
+        .feature-box:hover { background: #fff; border-color: var(--gold); transform: translateY(-10px); box-shadow: 0 15px 40px rgba(0,0,0,0.1); }
+        .feature-box i { font-size: 2.5rem; color: var(--gold); margin-bottom: 20px; display: block; }
+        .feature-box h3 { font-family: 'Montserrat'; margin-bottom: 12px; color: #111; font-size: 1.2rem; }
+        .feature-box p { color: var(--text-sub); line-height: 1.6; }
+
+        .table-wrapper { border-radius: 20px; overflow: hidden; border: 1px solid #eee; margin-top: 40px; background: #fff; box-shadow: 0 5px 20px rgba(0,0,0,0.03); }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 20px; text-align: left; font-size: 0.95rem; border-bottom: 1px solid #f0f0f0; }
+        th { background: #fafafa; color: #111; font-family: 'Montserrat'; letter-spacing: 1px; font-size: 0.8rem; }
+        td { color: var(--text-sub); }
+
+        .back-home { 
+            display: inline-flex; margin: 60px auto; padding: 18px 45px; 
+            background: #111; border: none; color: #fff;
+            text-decoration: none; border-radius: 100px; font-family: 'Montserrat'; 
+            font-weight: 700; transition: 0.4s; align-items: center; justify-content: center; width: fit-content;
+        }
+        .back-home:hover { background: var(--gold); transform: scale(1.05); }
+
+        #security-alert {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(10px);
+            z-index: 20000; display: none; justify-content: center; align-items: center;
+        }
+        .alert-box { background: #fff; padding: 30px; border-radius: 15px; color: #ff0000; font-family: 'Montserrat'; text-align: center; }
+
+        footer { padding: 40px; text-align: center; color: #888; font-size: 0.75rem; background: #fafafa; border-top: 1px solid #eee; }
+    </style>
+</head>
+<body>
+
+    <div class="bg-overlay"></div>
+    <canvas id="particles"></canvas>
+
+    <div id="security-alert">
+        <div class="alert-box">
+            <h2><i class="fas fa-shield-alt"></i> ACCESS RESTRICTED</h2>
+            <p>SECURITY PROTOCOL ACTIVE</p>
+        </div>
+    </div>
+
+    <nav>
+        <a href="index.html" class="logo">W&A <span>MASTER</span></a>
+        <div class="nav-right">
+            <div id="auth-status-container">
+                <a href="login.html" id="login-btn" style="color: #111; text-decoration: none; font-family: 'Montserrat'; font-size: 0.75rem; font-weight: 800; border: 2px solid #111; padding: 7px 20px; border-radius: 50px;">LOGIN</a>
+            </div>
+            <div class="lang-switcher">
+                <button class="lang-btn active" onclick="changeLang('en', this)">EN</button>
+                <button class="lang-btn" onclick="changeLang('si', this)">SI</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="hero-sub">
+        <h1 id="title">APP DEVELOPMENT</h1>
+        <p id="subtitle">Mobile Solutions for the Future</p>
+    </div>
+
+    <div class="container">
+        
+        <div class="main-quote" id="quote">
+            "Bring your business to your customers' fingertips with our custom Android and iOS mobile application development services."
+        </div>
+
+        <div class="feature-grid">
+            <div class="feature-box">
+                <i class="fas fa-hand-pointer"></i>
+                <h3 id="f1-t">User-Centric UI/UX</h3>
+                <p id="f1-p">Intuitive interfaces designed for the best user experience and ease of use.</p>
+            </div>
+            <div class="feature-box">
+                <i class="fas fa-cogs"></i>
+                <h3 id="f2-t">Custom Features</h3>
+                <p id="f2-p">Unique features tailored specifically to meet your unique business requirements.</p>
+            </div>
+            <div class="feature-box">
+                <i class="fas fa-tools"></i>
+                <h3 id="f3-t">Maintenance & Support</h3>
+                <p id="f3-p">Continuous technical support and regular updates to keep your app running smoothly.</p>
+            </div>
+        </div>
+
+        <div class="why-us" style="margin-top: 80px;">
+            <h2 id="why-title" style="text-align: center; font-family: 'Montserrat'; color: #111; margin-bottom: 40px;">Why Choose Us?</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr><th id="th1">Value</th><th id="th2">Our Commitment</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td id="td1-1">Reliable Service</td><td id="td1-2">On-time project delivery.</td></tr>
+                        <tr><td id="td2-1">Affordable Pricing</td><td id="td2-2">Flexible packages to suit your budget.</td></tr>
+                        <tr><td id="td3-1">Modern Technology</td><td id="td3-2">Using latest tech like Flutter and React Native.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="scan-hud" style="font-family: 'Montserrat'; color: #888; font-size: 0.65rem; margin-top: 40px; font-weight: 600;">
+            [SYSTEM CHECK: PASS] <span id="scan-line">SCANNING... 0%</span>
+        </div>
+
+        <div style="text-align: center;">
+            <a href="index.html" class="back-home" id="back-btn">BACK TO HOME</a>
+        </div>
+    </div>
+
+    <footer>
+        <p id="footer-text">© 2026 W&A MASTER | NEXT-GEN APP SOLUTIONS</p>
+    </footer>
+
+    <script>
+        // Language & UI Logic
+        const langData = {
+            en: {
+                title: "APP DEVELOPMENT", subtitle: "Mobile Solutions for the Future",
+                quote: "Bring your business to your customers' fingertips with our custom Android and iOS mobile application development services.",
+                f1t: "User-Centric UI/UX", f1p: "Intuitive interfaces designed for the best user experience and ease of use.",
+                f2t: "Custom Features", f2p: "Unique features tailored specifically to meet your unique business requirements.",
+                f3t: "Maintenance & Support", f3p: "Continuous technical support and regular updates to keep your app running smoothly.",
+                why: "Why Choose Us?", th1: "Value", th2: "Our Commitment",
+                back: "BACK TO HOME", footer: "© 2026 W&A MASTER | NEXT-GEN APP SOLUTIONS"
+            },
+            si: {
+                title: "ඇප් නිර්මාණය", subtitle: "අනාගතය සඳහා ජංගම විසඳුම්",
+                quote: "අපගේ අභිරුචි ඇන්ඩ්‍රොයිඩ් සහ iOS ඇප් නිර්මාණ සේවාව හරහා ඔබේ ව්‍යාපාරය පාරිභෝගිකයාගේ ඇඟිලි තුඩටම ගෙන එන්න.",
+                f1t: "පරිශීලක හිතකාමී UI/UX", f1p: "භාවිතා කිරීමට පහසු සහ ආකර්ශනීය අතුරුමුහුණත් නිර්මාණය.",
+                f2t: "විශේෂාංග", f2p: "ඔබේ ව්‍යාපාරික අවශ්‍යතාවයටම ගැලපෙන සුවිශේෂී විශේෂාංග ඇතුළත් කිරීම.",
+                f3t: "නඩත්තුව සහ සහාය", f3p: "ඇප් එක බාධාවකින් තොරව පවත්වාගෙන යාමට තාක්ෂණික සහාය.",
+                why: "අපව තෝරාගත යුත්තේ ඇයි?", th1: "අගය", th2: "කැපවීම",
+                back: "මුල් පිටුවට", footer: "© 2026 W&A MASTER | මීළඟ පරපුරේ ඇප් විසඳුම්"
+            }
+        };
+
+        function changeLang(lang, btn) {
+            document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const d = langData[lang];
+            document.getElementById('title').innerText = d.title;
+            document.getElementById('subtitle').innerText = d.subtitle;
+            document.getElementById('quote').innerText = d.quote;
+            document.getElementById('f1-t').innerText = d.f1t; document.getElementById('f1-p').innerText = d.f1p;
+            document.getElementById('f2-t').innerText = d.f2t; document.getElementById('f2-p').innerText = d.f2p;
+            document.getElementById('f3-t').innerText = d.f3t; document.getElementById('f3-p').innerText = d.f3p;
+            document.getElementById('why-title').innerText = d.why;
+            document.getElementById('back-btn').innerText = d.back;
+            document.getElementById('footer-text').innerText = d.footer;
+        }
+
+        // Particle Animation (Light Color)
+        const canvas = document.getElementById('particles');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+        let pArr = [];
+        class P {
+            constructor() { this.x = Math.random()*canvas.width; this.y = Math.random()*canvas.height; this.s = Math.random()*2; this.vx = Math.random()*0.4-0.2; this.vy = Math.random()*0.4-0.2; }
+            draw() { ctx.fillStyle = 'rgba(184,134,11,0.15)'; ctx.beginPath(); ctx.arc(this.x,this.y,this.s,0,Math.PI*2); ctx.fill(); }
+            up() { this.x+=this.vx; this.y+=this.vy; if(this.x<0||this.x>canvas.width)this.vx*=-1; if(this.y<0||this.y>canvas.height)this.vy*=-1; }
+        }
+        for(let i=0;i<60;i++) pArr.push(new P());
+        function anim() { ctx.clearRect(0,0,canvas.width,canvas.height); pArr.forEach(p=>{p.up();p.draw();}); requestAnimationFrame(anim); }
+        anim();
+
+        // Reveal effect
+        const obs = new IntersectionObserver(ents => ents.forEach(e => { if(e.isIntersecting) e.target.classList.add('reveal'); }), {threshold: 0.1});
+        document.querySelectorAll('.feature-box').forEach(el => obs.observe(el));
+
+        // Scan Simulation
+        let p=0; setInterval(() => { p=(p+Math.floor(Math.random()*7))%100; document.getElementById('scan-line').innerText = `SCANNING... ${p}%`; }, 2000);
+
+        // Security
+        document.addEventListener('contextmenu', e => { e.preventDefault(); document.getElementById('security-alert').style.display='flex'; setTimeout(()=>document.getElementById('security-alert').style.display='none', 1500); });
+    </script>
+</body>
+</html>

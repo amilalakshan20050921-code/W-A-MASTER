@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce Solutions | W&A MASTER</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --gold: #ffd700;
+            --gold-grad: linear-gradient(135deg, #ff9d00 0%, #ffd700 50%, #ff9d00 100%);
+            --bg: #030303;
+            --gold-glow: 0 0 20px rgba(255, 215, 0, 0.3);
+            --glass: rgba(255, 255, 255, 0.03);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        body { background: var(--bg); color: #fff; font-family: 'Plus Jakarta Sans', sans-serif; overflow-x: hidden; }
+
+        /* --- Background Setup --- */
+        .bg-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 50%, #111 0%, #000 100%);
+            z-index: -2;
+        }
+        #particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
+
+        /* Navigation */
+        nav { 
+            display: flex; justify-content: space-between; align-items: center; 
+            padding: 0 5%; height: 90px; background: rgba(0,0,0,0.9); 
+            border-bottom: 1px solid rgba(255,215,0,0.2); position: sticky; top: 0; 
+            z-index: 1000; backdrop-filter: blur(15px); 
+        }
+        .logo { font-family: 'Orbitron'; color: #fff; text-decoration: none; font-size: 1.5rem; letter-spacing: 2px; }
+        .logo span { color: var(--gold); text-shadow: var(--gold-glow); }
+        
+        .nav-right { display: flex; align-items: center; gap: 20px; }
+        .lang-btn { background: transparent; border: 1px solid rgba(255,215,0,0.3); color: #fff; padding: 6px 15px; border-radius: 50px; cursor: pointer; transition: 0.3s; font-size: 0.8rem; }
+        .lang-btn.active { background: var(--gold-grad); color: #000; font-weight: 800; border: none; box-shadow: var(--gold-glow); }
+
+        /* Hero Section */
+        .hero-sub { 
+            height: 60vh; display: flex; flex-direction: column; justify-content: center; align-items: center; 
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://wallpaperaccess.com/full/2593068.jpg'); 
+            background-size: cover; background-position: center; background-attachment: fixed;
+            text-align: center; border-bottom: 2px solid var(--gold);
+        }
+        .hero-sub h1 { 
+            font-family: 'Orbitron'; font-weight: 900; font-size: clamp(2rem, 8vw, 4rem); 
+            background: var(--gold-grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            text-transform: uppercase; letter-spacing: 5px;
+        }
+        .hero-sub p { color: #ccc; letter-spacing: 4px; font-weight: 400; margin-top: 15px; }
+
+        /* Container */
+        .container { max-width: 1200px; margin: 0 auto; padding: 80px 5%; }
+        .main-quote { 
+            background: var(--glass); border: 1px solid rgba(255, 215, 0, 0.2);
+            padding: 40px; font-size: 1.3rem; line-height: 1.8; margin-bottom: 80px; 
+            border-radius: 30px; backdrop-filter: blur(10px); position: relative;
+        }
+
+        /* Feature Cards */
+        .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .feature-box { 
+            background: rgba(15, 15, 15, 0.8); border: 1px solid rgba(255, 215, 0, 0.1); 
+            padding: 45px; border-radius: 30px; transition: 0.5s; opacity: 0; transform: translateY(30px);
+        }
+        .feature-box.reveal { opacity: 1; transform: translateY(0); }
+        .feature-box:hover { border-color: var(--gold); transform: translateY(-10px); box-shadow: var(--gold-glow); }
+        .feature-box i { font-size: 3rem; background: var(--gold-grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 25px; display: block; }
+        .feature-box h3 { font-family: 'Orbitron'; color: var(--gold); margin-bottom: 15px; }
+
+        /* Security Alert */
+        #security-alert {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255, 0, 0, 0.2); backdrop-filter: blur(20px);
+            z-index: 20000; display: none; justify-content: center; align-items: center;
+            border: 5px solid #ff0000; pointer-events: none;
+        }
+        .alert-box { background: #000; padding: 40px; border: 2px solid #ff0000; font-family: 'Orbitron'; text-align: center; }
+
+        .back-home { 
+            display: flex; margin: 80px auto; padding: 20px 50px; 
+            background: transparent; border: 2px solid var(--gold); color: var(--gold);
+            text-decoration: none; border-radius: 100px; font-family: 'Orbitron'; font-weight: 800;
+            width: fit-content; transition: 0.4s;
+        }
+        .back-home:hover { color: #000; background: var(--gold-grad); transform: scale(1.05); }
+
+        footer { padding: 40px; text-align: center; color: #444; font-size: 0.8rem; border-top: 1px solid rgba(255,215,0,0.05); }
+    </style>
+</head>
+<body>
+
+    <div class="bg-overlay"></div>
+    <canvas id="particles"></canvas>
+
+    <div id="security-alert">
+        <div class="alert-box">
+            <h2 id="alert-title" style="color: #ff0000;"><i class="fas fa-lock"></i> SECURITY BREACH</h2>
+            <p id="alert-subtitle">UNAUTHORIZED INSPECTION DETECTED</p>
+        </div>
+    </div>
+
+    <nav>
+        <a href="index.html" class="logo">W&A <span>MASTER</span></a>
+        <div class="nav-right">
+            <div id="auth-status" class="auth-status"></div>
+            <div class="lang-switcher">
+                <button class="lang-btn active" onclick="changeLang('en', this)">EN</button>
+                <button class="lang-btn" onclick="changeLang('si', this)">SI</button>
+                <button class="lang-btn" onclick="changeLang('ta', this)">TA</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="hero-sub">
+        <h1 id="title">E-COMMERCE</h1>
+        <p id="subtitle">Global Marketplace Solutions</p>
+    </div>
+
+    <div class="container">
+        <div class="main-quote" id="quote">
+            "Transform your physical store into a global marketplace with our robust and secure e-commerce platforms."
+        </div>
+
+        <div class="feature-grid">
+            <div class="feature-box">
+                <i class="fas fa-credit-card"></i>
+                <h3 id="f1-t">Secure Payments</h3>
+                <p id="f1-p">Accept payments safely via Visa, Master, or LankaPay with full security integration.</p>
+            </div>
+            <div class="feature-box">
+                <i class="fas fa-box-open"></i>
+                <h3 id="f2-t">Inventory Management</h3>
+                <p id="f2-p">Advanced systems to manage your stock levels, orders, and logistics with ease.</p>
+            </div>
+            <div class="feature-box">
+                <i class="fas fa-tags"></i>
+                <h3 id="f3-t">Customer Loyalty</h3>
+                <p id="f3-p">Attract more customers with built-in discount systems and automated marketing tools.</p>
+            </div>
+        </div>
+
+        
+
+        <div style="margin-top: 60px; text-align: center; border: 1px dashed var(--gold); padding: 30px; border-radius: 20px;">
+            <p id="ecosystem-tag" style="font-family: 'Orbitron'; color: var(--gold); margin-bottom: 20px; font-size: 0.8rem;">SECURE TRANSACTION ECOSYSTEM</p>
+            <div style="display: flex; justify-content: center; gap: 40px; font-size: 2rem; opacity: 0.6;">
+                <i class="fab fa-cc-visa"></i>
+                <i class="fab fa-cc-mastercard"></i>
+                <i class="fas fa-shield-alt"></i>
+                <i class="fas fa-fingerprint"></i>
+            </div>
+        </div>
+
+        <a href="index.html" class="back-home" id="back-btn">← BACK TO HOME</a>
+    </div>
+
+    <footer>
+        <p id="footer-text">© 2026 W&A MASTER | THE COMMERCE EXPERTS</p>
+        <div id="scan-line" style="font-family: 'Orbitron'; font-size: 0.6rem; color: #0f0; margin-top: 10px;">PROTECTING TRANSACTION DATA... 0%</div>
+    </footer>
+
+    <script>
+        const langData = {
+            en: {
+                title: "E-COMMERCE", subtitle: "Global Marketplace Solutions",
+                quote: "\"Transform your physical store into a global marketplace with our robust and secure e-commerce platforms.\"",
+                f1t: "Secure Payments", f1p: "Accept payments safely via Visa, Master, or LankaPay with full security integration.",
+                f2t: "Inventory Management", f2p: "Advanced systems to manage your stock levels, orders, and logistics with ease.",
+                f3t: "Customer Loyalty", f3p: "Attract more customers with built-in discount systems and automated marketing tools.",
+                eco: "SECURE TRANSACTION ECOSYSTEM", back: "← BACK TO HOME",
+                footer: "© 2026 W&A MASTER | THE COMMERCE EXPERTS", scan: "PROTECTING TRANSACTION DATA...",
+                alertT: "SECURITY BREACH", alertS: "UNAUTHORIZED INSPECTION DETECTED"
+            },
+            si: {
+                title: "ඊ-වාණිජ්‍යය", subtitle: "ගෝලීය වෙළඳපල විසඳුම්",
+                quote: "\"අපගේ ශක්තිමත් සහ ආරක්ෂිත ඊ-වාණිජ්‍ය වේදිකාවන් සමඟ ඔබේ භෞතික වෙළඳසැල ගෝලීය වෙළඳපොළක් බවට පත් කරන්න.\"",
+                f1t: "ආරක්ෂිත ගෙවීම්", f1p: "පූර්ණ ආරක්ෂක ඒකාබද්ධතාවය සමඟ Visa, Master හෝ LankaPay හරහා ආරක්ෂිතව ගෙවීම් ලබා ගන්න.",
+                f2t: "තොග කළමනාකරණය", f2p: "ඔබේ තොග මට්ටම්, ඇණවුම් සහ සැපයුම් පහසුවෙන් කළමනාකරණය කිරීමට උසස් පද්ධති.",
+                f3t: "පාරිභෝගික පක්ෂපාතිත්වය", f3p: "අභ්‍යන්තර වට්ටම් පද්ධති සහ ස්වයංක්‍රීය අලෙවිකරණ මෙවලම් සමඟ වැඩි පාරිභෝගිකයින් ආකර්ෂණය කරගන්න.",
+                eco: "ආරක්ෂිත ගනුදෙනු පරිසර පද්ධතිය", back: "← මුල් පිටුවට",
+                footer: "© 2026 W&A MASTER | වාණිජ විශේෂඥයෝ", scan: "ගනුදෙනු දත්ත ආරක්ෂා කරමින්...",
+                alertT: "ආරක්ෂක උල්ලංඝනයකි", alertS: "අනවසර පරීක්ෂාවක් හඳුනා ගන්නා ලදී"
+            },
+            ta: {
+                title: "மின்-வணிகம்", subtitle: "உலகளாவிய சந்தை தீர்வுகள்",
+                quote: "\"எங்களின் வலுவான மற்றும் பாதுகாப்பான மின்-வணிக தளங்கள் மூலம் உங்கள் பௌதிக கடையை உலகளாவிய சந்தையாக மாற்றவும்.\"",
+                f1t: "பாதுகாப்பான கொடுப்பனவுகள்", f1p: "முழு பாதுகாப்பு ஒருங்கிணைப்புடன் விசா, மாஸ்டர் அல்லது ලංකාපේ மூலம் பாதுகாப்பாக பணம் செலுத்துவதை ஏற்கவும்.",
+                f2t: "சரக்கு மேலாண்மை", f2p: "உங்கள் இருப்பு நிலைகள், ஆர்டர்கள் மற்றும் தளவாடங்களை எளிதாக நிர்வகிக்க மேம்பட்ட அமைப்புகள்.",
+                f3t: "வாடிக்கையாளர் விசுவாசம்", f3p: "உள்ளமைக்கப்பட்ட தள்ளுபடி அமைப்புகள் மற்றும் தானியங்கி சந்தைப்படுத்தல் கருவிகள் மூலம் அதிக வாடிக்கையாளர்களை ஈர்க்கவும்.",
+                eco: "பாதுகாப்பான பரிவர்த்தனை சுற்றுச்சூழல் அமைப்பு", back: "← முகப்புப்பக்கம்",
+                footer: "© 2026 W&A MASTER | வர்த்தக நிபுணர்கள்", scan: "பரிவர்த்தனை தரவைப் பாதுகாத்தல்...",
+                alertT: "பாதுகாப்பு மீறல்", alertS: "அங்கீகரிக்கப்படாத ஆய்வு கண்டறியப்பட்டது"
+            }
+        };
+
+        function changeLang(lang, btn) {
+            document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const d = langData[lang];
+
+            document.getElementById('title').innerText = d.title;
+            document.getElementById('subtitle').innerText = d.subtitle;
+            document.getElementById('quote').innerText = d.quote;
+            document.getElementById('f1-t').innerText = d.f1t; document.getElementById('f1-p').innerText = d.f1p;
+            document.getElementById('f2-t').innerText = d.f2t; document.getElementById('f2-p').innerText = d.f2p;
+            document.getElementById('f3-t').innerText = d.f3t; document.getElementById('f3-p').innerText = d.f3p;
+            document.getElementById('ecosystem-tag').innerText = d.eco;
+            document.getElementById('back-btn').innerText = d.back;
+            document.getElementById('footer-text').innerText = d.footer;
+            document.getElementById('alert-title').innerHTML = `<i class="fas fa-lock"></i> ` + d.alertT;
+            document.getElementById('alert-subtitle').innerText = d.alertS;
+            window.currentScanText = d.scan;
+        }
+
+        window.currentScanText = "PROTECTING TRANSACTION DATA...";
+
+        // --- Logic & Animations ---
+        function updateAuthUI() {
+            const user = localStorage.getItem('wa_master_user');
+            const statusDiv = document.getElementById('auth-status');
+            statusDiv.innerHTML = user ? `<span style="color:var(--gold); font-family:'Orbitron'; font-size:0.7rem;">[ ${user.toUpperCase()} ]</span>` : `<a href="login.html" style="color:#fff; text-decoration:none; font-size:0.7rem; border:1px solid var(--gold); padding:5px 12px; border-radius:50px;">LOGIN</a>`;
+        }
+
+        document.addEventListener('contextmenu', e => { e.preventDefault(); triggerAlert(); });
+        document.addEventListener('keydown', e => { if (e.keyCode === 123 || (e.ctrlKey && e.shiftKey && (e.keyCode === 73 || e.keyCode === 74)) || (e.ctrlKey && e.keyCode === 85)) { e.preventDefault(); triggerAlert(); } });
+        function triggerAlert() { const a = document.getElementById('security-alert'); a.style.display = 'flex'; setTimeout(() => { a.style.display = 'none'; }, 2000); }
+
+        const obs = new IntersectionObserver((ents) => ents.forEach(e => { if (e.isIntersecting) e.target.classList.add('reveal'); }));
+        document.querySelectorAll('.feature-box').forEach(el => obs.observe(el));
+
+        const canvas = document.getElementById('particles'); const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+        let particles = [];
+        class P { constructor() { this.x = Math.random()*canvas.width; this.y = Math.random()*canvas.height; this.s = Math.random()*2; } draw() { ctx.fillStyle = 'rgba(255,215,0,0.3)'; ctx.beginPath(); ctx.arc(this.x, this.y, this.s, 0, Math.PI*2); ctx.fill(); } update() { this.y -= 0.2; if(this.y < 0) this.y = canvas.height; } }
+        for(let i=0; i<50; i++) particles.push(new P());
+        function anim() { ctx.clearRect(0,0,canvas.width,canvas.height); particles.forEach(p => { p.update(); p.draw(); }); requestAnimationFrame(anim); }
+        anim();
+
+        setInterval(() => {
+            document.getElementById('scan-line').innerText = `${window.currentScanText} ${Math.floor(Math.random()*100)}%`;
+        }, 2000);
+
+        window.onload = updateAuthUI;
+    </script>
+</body>
+</html>
